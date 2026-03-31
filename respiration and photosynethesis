@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 12px; background: transparent; }
+  :root { --gap: 14px; }
+  .tab-bar { display:flex; gap:8px; margin-bottom:16px; }
+  .tab { padding:6px 16px; border-radius:20px; border:1px solid #ccc; background:transparent; color:#666; font-size:13px; cursor:pointer; transition:all .18s; }
+  .tab.active { background:#f0f0f0; color:#111; border-color:#999; font-weight:500; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .info-bar { min-height:52px; background:#f7f7f5; border-radius:8px; border:0.5px solid #ddd; padding:10px 14px; margin-top:12px; font-size:13px; line-height:1.6; color:#555; }
+  .info-bar strong { color:#111; font-weight:500; }
+  .node-btn { cursor:pointer; }
+  .node-btn:hover rect { opacity:.85; }
+  svg text { font-family: sans-serif; }
+  .th { font-size:14px; font-weight:500; fill:#111; }
+  .ts { font-size:12px; fill:#555; }
+  /* color ramps */
+  .c-teal rect { fill:#E1F5EE; stroke:#0F6E56; }
+  .c-teal .th { fill:#085041; }
+  .c-teal .ts { fill:#0F6E56; }
+  .c-blue rect { fill:#E6F1FB; stroke:#185FA5; }
+  .c-blue .th { fill:#0C447C; }
+  .c-blue .ts { fill:#185FA5; }
+  .c-amber rect { fill:#FAEEDA; stroke:#854F0B; }
+  .c-amber .th { fill:#633806; }
+  .c-amber .ts { fill:#854F0B; }
+  .c-green rect { fill:#EAF3DE; stroke:#3B6D11; }
+  .c-green .th { fill:#27500A; }
+  .c-green .ts { fill:#3B6D11; }
+  .c-purple rect { fill:#EEEDFE; stroke:#534AB7; }
+  .c-purple .th { fill:#3C3489; }
+  .c-purple .ts { fill:#534AB7; }
+  .c-coral rect { fill:#FAECE7; stroke:#993C1D; }
+  .c-coral .th { fill:#712B13; }
+  .c-coral .ts { fill:#993C1D; }
+  .c-gray rect { fill:#F1EFE8; stroke:#5F5E5A; }
+  .c-gray .th { fill:#444441; }
+  .c-gray .ts { fill:#5F5E5A; }
+  line.arr { stroke:#999; stroke-width:0.5; fill:none; }
+  .zone-label { font-size:12px; fill:#aaa; }
+</style>
+</head>
+<body>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showPanel('photo',this)">Photosynthesis</button>
+  <button class="tab" onclick="showPanel('resp',this)">Aerobic respiration</button>
+</div>
+
+<!-- PHOTOSYNTHESIS -->
+<div id="panel-photo" class="panel active">
+<svg width="100%" viewBox="0 0 680 490">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text class="zone-label" x="340" y="22" text-anchor="middle">Thylakoid membrane</text>
+<rect x="20" y="28" width="640" height="190" rx="10" fill="none" stroke="#ddd" stroke-width="0.5" stroke-dasharray="5 4"/>
+<text class="zone-label" x="340" y="250" text-anchor="middle">Stroma</text>
+<rect x="20" y="256" width="640" height="215" rx="10" fill="none" stroke="#ddd" stroke-width="0.5" stroke-dasharray="5 4"/>
+
+<!-- PSII -->
+<g class="node-btn c-teal" onclick="info('photo','psii')">
+  <rect x="40" y="55" width="145" height="58" rx="8" stroke-width="0.5"/>
+  <text class="th" x="112" y="79" text-anchor="middle" dominant-baseline="central">Photosystem II</text>
+  <text class="ts" x="112" y="99" text-anchor="middle" dominant-baseline="central">P680 — absorbs light</text>
+</g>
+
+<text class="ts" x="112" y="142" text-anchor="middle">H₂O → 2H⁺ + ½O₂ + 2e⁻</text>
+<line x1="112" y1="113" x2="112" y2="135" class="arr" marker-end="url(#arr)"/>
+
+<line x1="185" y1="84" x2="240" y2="84" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="212" y="77" text-anchor="middle">e⁻</text>
+
+<!-- ETC -->
+<g class="node-btn c-blue" onclick="info('photo','etc')">
+  <rect x="240" y="55" width="145" height="58" rx="8" stroke-width="0.5"/>
+  <text class="th" x="312" y="79" text-anchor="middle" dominant-baseline="central">Electron transport</text>
+  <text class="ts" x="312" y="99" text-anchor="middle" dominant-baseline="central">Plastoquinone → Cytb6f</text>
+</g>
+
+<text class="ts" x="312" y="142" text-anchor="middle">H⁺ pumped into thylakoid</text>
+<line x1="312" y1="113" x2="312" y2="135" class="arr" marker-end="url(#arr)"/>
+
+<line x1="385" y1="84" x2="430" y2="84" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="407" y="77" text-anchor="middle">e⁻</text>
+
+<!-- PSI -->
+<g class="node-btn c-teal" onclick="info('photo','psi')">
+  <rect x="430" y="55" width="135" height="58" rx="8" stroke-width="0.5"/>
+  <text class="th" x="497" y="79" text-anchor="middle" dominant-baseline="central">Photosystem I</text>
+  <text class="ts" x="497" y="99" text-anchor="middle" dominant-baseline="central">P700 — re-energises e⁻</text>
+</g>
+
+<line x1="565" y1="84" x2="612" y2="84" class="arr" marker-end="url(#arr)"/>
+
+<!-- ATP synthase -->
+<g class="node-btn c-amber" onclick="info('photo','atps')">
+  <rect x="50" y="160" width="140" height="50" rx="8" stroke-width="0.5"/>
+  <text class="th" x="120" y="181" text-anchor="middle" dominant-baseline="central">ATP synthase</text>
+  <text class="ts" x="120" y="199" text-anchor="middle" dominant-baseline="central">H⁺ gradient → ATP</text>
+</g>
+
+<!-- NADPH -->
+<g class="node-btn c-amber" onclick="info('photo','nadph')">
+  <rect x="612" y="60" width="52" height="46" rx="8" stroke-width="0.5"/>
+  <text class="th" x="638" y="80" text-anchor="middle" dominant-baseline="central">NADPH</text>
+  <text class="ts" x="638" y="97" text-anchor="middle" dominant-baseline="central">+ ATP</text>
+</g>
+
+<line x1="120" y1="210" x2="120" y2="274" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="130" y="248">ATP</text>
+<line x1="638" y1="106" x2="638" y2="274" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="648" y="200">NADPH</text>
+
+<!-- CO2 fixation -->
+<g class="node-btn c-green" onclick="info('photo','fix')">
+  <rect x="60" y="278" width="145" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="132" y="300" text-anchor="middle" dominant-baseline="central">CO₂ fixation</text>
+  <text class="ts" x="132" y="318" text-anchor="middle" dominant-baseline="central">CO₂ + RuBP → 2× GP</text>
+</g>
+<text class="ts" x="132" y="274" text-anchor="middle">RuBisCO</text>
+
+<line x1="205" y1="306" x2="255" y2="306" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="229" y="298" text-anchor="middle">ATP+NADPH</text>
+
+<!-- GP → G3P -->
+<g class="node-btn c-green" onclick="info('photo','g3p')">
+  <rect x="255" y="278" width="145" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="327" y="300" text-anchor="middle" dominant-baseline="central">GP → G3P</text>
+  <text class="ts" x="327" y="318" text-anchor="middle" dominant-baseline="central">3-carbon to triose-P</text>
+</g>
+
+<line x1="400" y1="306" x2="440" y2="306" class="arr" marker-end="url(#arr)"/>
+
+<!-- G3P outputs -->
+<g class="node-btn c-purple" onclick="info('photo','output')">
+  <rect x="440" y="278" width="175" height="56" rx="8" stroke-width="0.5"/>
+  <text class="th" x="527" y="300" text-anchor="middle" dominant-baseline="central">G3P → products</text>
+  <text class="ts" x="527" y="318" text-anchor="middle" dominant-baseline="central">Glucose, starch, cellulose</text>
+</g>
+
+<!-- RuBP regeneration loop -->
+<line x1="327" y1="334" x2="327" y2="375" class="arr" stroke="#999"/>
+<line x1="327" y1="375" x2="132" y2="375" stroke="#999" stroke-width="0.5" fill="none"/>
+<line x1="132" y1="375" x2="132" y2="334" class="arr" marker-end="url(#arr)"/>
+<text class="ts" x="228" y="390" text-anchor="middle">RuBP regenerated (ATP)</text>
+</svg>
+<div id="info-photo" class="info-bar">Click any stage to see what's happening at that step.</div>
+</div>
+
+<!-- RESPIRATION -->
+<div id="panel-resp" class="panel">
+<svg width="100%" viewBox="0 0 680 515">
+<defs>
+<marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text class="zone-label" x="340" y="20" text-anchor="middle">Cytoplasm</text>
+<rect x="20" y="26" width="640" height="120" rx="10" fill="none" stroke="#ddd" stroke-width="0.5" stroke-dasharray="5 4"/>
+<text class="zone-label" x="340" y="165" text-anchor="middle">Mitochondrial matrix</text>
+<rect x="20" y="172" width="640" height="200" rx="10" fill="none" stroke="#ddd" stroke-width="0.5" stroke-dasharray="5 4"/>
+<text class="zone-label" x="340" y="392" text-anchor="middle">Inner mitochondrial membrane</text>
+<rect x="20" y="399" width="640" height="102" rx="10" fill="none" stroke="#ddd" stroke-width="0.5" stroke-dasharray="5 4"/>
+
+<!-- Glycolysis -->
+<g class="node-btn c-amber" onclick="info('resp','glyc')">
+  <rect x="40" y="45" width="165" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="122" y="70" text-anchor="middle" dominant-baseline="central">Glycolysis</text>
+  <text class="ts" x="122" y="88" text-anchor="middle" dominant-baseline="central">Glucose → 2× pyruvate</text>
+  <text class="ts" x="122" y="108" text-anchor="middle" dominant-baseline="central">Net: 2 ATP, 2 NADH</text>
+</g>
+
+<line x1="205" y1="86" x2="260" y2="86" class="arr" marker-end="url(#arr2)"/>
+<text class="ts" x="232" y="78" text-anchor="middle">pyruvate</text>
+
+<!-- Pyruvate -->
+<g class="node-btn c-amber" onclick="info('resp','pyr')">
+  <rect x="260" y="45" width="145" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="332" y="70" text-anchor="middle" dominant-baseline="central">Pyruvate</text>
+  <text class="ts" x="332" y="88" text-anchor="middle" dominant-baseline="central">3-carbon molecule</text>
+  <text class="ts" x="332" y="108" text-anchor="middle" dominant-baseline="central">enters mitochondria</text>
+</g>
+
+<line x1="405" y1="86" x2="450" y2="86" class="arr" marker-end="url(#arr2)"/>
+
+<!-- Glycolysis outputs -->
+<g class="node-btn c-gray" onclick="info('resp','glycout')">
+  <rect x="450" y="45" width="185" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="542" y="70" text-anchor="middle" dominant-baseline="central">Glycolysis outputs</text>
+  <text class="ts" x="542" y="88" text-anchor="middle" dominant-baseline="central">2 ATP (net), 2 NADH</text>
+  <text class="ts" x="542" y="108" text-anchor="middle" dominant-baseline="central">+ 2 pyruvate</text>
+</g>
+
+<line x1="310" y1="127" x2="310" y2="195" class="arr" marker-end="url(#arr2)"/>
+<text class="ts" x="330" y="165">× 2</text>
+
+<!-- Link reaction -->
+<g class="node-btn c-coral" onclick="info('resp','link')">
+  <rect x="40" y="195" width="165" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="122" y="220" text-anchor="middle" dominant-baseline="central">Link reaction</text>
+  <text class="ts" x="122" y="238" text-anchor="middle" dominant-baseline="central">Pyruvate → Acetyl-CoA</text>
+  <text class="ts" x="122" y="258" text-anchor="middle" dominant-baseline="central">CO₂ released, NADH made</text>
+</g>
+
+<line x1="205" y1="236" x2="260" y2="236" class="arr" marker-end="url(#arr2)"/>
+<text class="ts" x="232" y="228" text-anchor="middle">Acetyl-CoA</text>
+
+<!-- Krebs -->
+<g class="node-btn c-coral" onclick="info('resp','krebs')">
+  <rect x="260" y="195" width="175" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="347" y="220" text-anchor="middle" dominant-baseline="central">Krebs cycle</text>
+  <text class="ts" x="347" y="238" text-anchor="middle" dominant-baseline="central">per turn: 3 NADH, 1 FADH₂</text>
+  <text class="ts" x="347" y="258" text-anchor="middle" dominant-baseline="central">1 ATP, 2 CO₂ released</text>
+</g>
+
+<line x1="435" y1="236" x2="490" y2="236" class="arr" marker-end="url(#arr2)"/>
+<text class="ts" x="462" y="228" text-anchor="middle">NADH, FADH₂</text>
+
+<!-- Reduced coenzymes -->
+<g class="node-btn c-gray" onclick="info('resp','coenz')">
+  <rect x="490" y="195" width="165" height="82" rx="8" stroke-width="0.5"/>
+  <text class="th" x="572" y="220" text-anchor="middle" dominant-baseline="central">Reduced coenzymes</text>
+  <text class="ts" x="572" y="238" text-anchor="middle" dominant-baseline="central">NADH and FADH₂ carry</text>
+  <text class="ts" x="572" y="258" text-anchor="middle" dominant-baseline="central">electrons to membrane</text>
+</g>
+
+<line x1="572" y1="277" x2="572" y2="420" class="arr" marker-end="url(#arr2)"/>
+
+<!-- ETC -->
+<g class="node-btn c-blue" onclick="info('resp','etc_r')">
+  <rect x="40" y="415" width="195" height="70" rx="8" stroke-width="0.5"/>
+  <text class="th" x="137" y="440" text-anchor="middle" dominant-baseline="central">Electron transport chain</text>
+  <text class="ts" x="137" y="458" text-anchor="middle" dominant-baseline="central">H⁺ pumped across membrane</text>
+  <text class="ts" x="137" y="476" text-anchor="middle" dominant-baseline="central">O₂ is final e⁻ acceptor</text>
+</g>
+
+<line x1="235" y1="451" x2="290" y2="451" class="arr" marker-end="url(#arr2)"/>
+<text class="ts" x="262" y="443" text-anchor="middle">H⁺ gradient</text>
+
+<!-- ATP synthase -->
+<g class="node-btn c-blue" onclick="info('resp','oxphos')">
+  <rect x="290" y="415" width="175" height="70" rx="8" stroke-width="0.5"/>
+  <text class="th" x="377" y="440" text-anchor="middle" dominant-baseline="central">ATP synthase</text>
+  <text class="ts" x="377" y="458" text-anchor="middle" dominant-baseline="central">Chemiosmosis → ATP</text>
+  <text class="ts" x="377" y="476" text-anchor="middle" dominant-baseline="central">~32 ATP total here</text>
+</g>
+
+<line x1="465" y1="451" x2="510" y2="451" class="arr" marker-end="url(#arr2)"/>
+
+<!-- Water -->
+<g class="node-btn c-teal" onclick="info('resp','water')">
+  <rect x="510" y="415" width="145" height="70" rx="8" stroke-width="0.5"/>
+  <text class="th" x="582" y="440" text-anchor="middle" dominant-baseline="central">H₂O formed</text>
+  <text class="ts" x="582" y="458" text-anchor="middle" dominant-baseline="central">2H⁺ + ½O₂ → H₂O</text>
+  <text class="ts" x="582" y="476" text-anchor="middle" dominant-baseline="central">Metabolic water</text>
+</g>
+</svg>
+<div id="info-resp" class="info-bar">Click any stage to see what's happening at that step.</div>
+</div>
+
+<script>
+const infos = {
+  photo: {
+    psii:   '<strong>Photosystem II (P680)</strong> — Light energy excites electrons in the reaction centre chlorophyll. These high-energy electrons are passed to an electron acceptor. To replace the lost electrons, water is split by photolysis: H₂O → 2H⁺ + ½O₂ + 2e⁻. The O₂ is released as a byproduct.',
+    etc:    '<strong>Electron transport chain (thylakoid)</strong> — Electrons pass down through plastoquinone and the cytochrome b6f complex, losing energy as they go. This energy pumps H⁺ ions from the stroma into the thylakoid lumen, building a concentration gradient used by ATP synthase.',
+    psi:    '<strong>Photosystem I (P700)</strong> — Electrons arriving from the ETC are re-energised by a second hit of light. They are then used to reduce NADP⁺ to NADPH via ferredoxin and NADP reductase. This NADPH moves to the stroma for the Calvin cycle.',
+    atps:   '<strong>ATP synthase (photophosphorylation)</strong> — The H⁺ gradient built by the ETC drives H⁺ back through ATP synthase (chemiosmosis), synthesising ATP from ADP + Pᵢ. This ATP is also used in the Calvin cycle.',
+    nadph:  '<strong>NADPH + ATP</strong> — These two products of the light-dependent reactions are the currency that powers the Calvin cycle in the stroma. Without them, CO₂ fixation cannot continue.',
+    fix:    '<strong>CO₂ fixation</strong> — CO₂ combines with the 5-carbon acceptor RuBP, catalysed by RuBisCO. The unstable 6-carbon intermediate immediately splits into two molecules of GP (glycerate-3-phosphate), a 3-carbon compound.',
+    g3p:    '<strong>GP → G3P (triose phosphate)</strong> — GP is reduced to G3P using ATP and NADPH from the light-dependent reactions. This is the key reduction step of the Calvin cycle. G3P is a versatile 3-carbon sugar used as a building block for organic molecules.',
+    output: '<strong>G3P → organic products</strong> — Most G3P is used to regenerate RuBP (using ATP) to keep the cycle turning. A smaller fraction exits to be converted into glucose, sucrose, starch, cellulose, amino acids, or lipids depending on the cell\'s needs.',
+  },
+  resp: {
+    glyc:   '<strong>Glycolysis (cytoplasm)</strong> — Glucose (6C) is phosphorylated twice using 2 ATP, then split into two triose phosphate molecules. These are oxidised to form 2 pyruvate (3C each), yielding 4 ATP (net gain 2 ATP) and 2 NADH. No oxygen is required.',
+    pyr:    '<strong>Pyruvate</strong> — The 3-carbon product of glycolysis. Under aerobic conditions it is actively transported into the mitochondrial matrix for the link reaction. Under anaerobic conditions it is converted to lactate (animals) or ethanol + CO₂ (yeast).',
+    glycout:'<strong>Glycolysis outputs</strong> — For each glucose: 2 pyruvate, net 2 ATP, and 2 NADH. The NADH cannot directly enter the mitochondria — it transfers electrons via shuttle systems, costing ~0.5 ATP per NADH.',
+    link:   '<strong>Link reaction (mitochondrial matrix)</strong> — Pyruvate is decarboxylated (CO₂ released) and oxidised to form acetate, which binds to coenzyme A to make Acetyl-CoA (2C). One NADH is produced per pyruvate. Happens twice per glucose.',
+    krebs:  '<strong>Krebs cycle (matrix)</strong> — Acetyl-CoA (2C) combines with oxaloacetate (4C) to form citrate (6C). Two decarboxylations release 2 CO₂. Per turn: 3 NADH, 1 FADH₂, 1 ATP (substrate-level phosphorylation), and oxaloacetate is regenerated. Runs twice per glucose.',
+    coenz:  '<strong>Reduced coenzymes</strong> — NADH and FADH₂ carry electrons to the inner mitochondrial membrane. NADH donates at Complex I; FADH₂ at Complex II. Each NADH yields ~2.5 ATP; each FADH₂ yields ~1.5 ATP via oxidative phosphorylation.',
+    etc_r:  '<strong>Electron transport chain (inner mitochondrial membrane)</strong> — Electrons from NADH/FADH₂ pass through complexes I→III (via ubiquinone) and IV. At each complex, H⁺ is pumped from matrix to intermembrane space. At Complex IV, electrons combine with O₂ and H⁺ to form H₂O.',
+    oxphos: '<strong>ATP synthase / chemiosmosis</strong> — The H⁺ gradient across the inner membrane drives H⁺ back through ATP synthase, synthesising ~32 ATP per glucose. This oxidative phosphorylation produces the bulk of aerobic respiration\'s ATP yield (~36–38 total per glucose).',
+    water:  '<strong>Metabolic water</strong> — At Complex IV (cytochrome oxidase), electrons reduce O₂ to form H₂O. This is the oxygen consumed in aerobic respiration. Desert animals can rely on this metabolic water as a significant source of hydration.',
+  }
+};
+
+function info(panel, key) {
+  document.getElementById('info-' + panel).innerHTML = infos[panel][key] || '';
+}
+
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
